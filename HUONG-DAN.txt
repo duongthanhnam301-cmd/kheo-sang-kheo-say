@@ -3,6 +3,7 @@ KHÉO SÀNG KHÉO SẢY – Bản sách lật trang HTML5
 Nội dung gói:
   index.html   – trang đọc sách (lật trang, mục lục, hoạ tiết chuyển động)
   pages/       – 122 trang sách (JPG, 839×1191 px)
+  am-thanh/    – 17 bài hát ru (M4A), ca nương Nguyễn Thị Hồng Vân thể hiện
 
 Cách dùng:
   • Mở index.html bằng trình duyệt để xem thử trên máy.
@@ -12,3 +13,6 @@ Cách dùng:
   • Phím tắt: ← → lật trang, Home/End về bìa trước/bìa sau, Esc đóng mục lục.
 
 Phông chữ giao diện tải từ Google Fonts; khi không có mạng sẽ dùng phông hệ thống.
+
+Nghe hát ru: ở trang lời của mỗi bài hát ru, bấm vào khung lời hoặc nút “Nghe” cạnh tên bài.
+  Bấm lại để nghe lại từ đầu. Lật sang trang khác thì tiếng dừng; quay lại bấm thì phát từ đầu.

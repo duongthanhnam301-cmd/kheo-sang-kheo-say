@@ -217,6 +217,21 @@ a{color:#ffe98a}a:hover{color:#fff4c7}
 .kss{position:relative;min-height:100vh;min-height:100dvh;overflow:hidden;display:flex;flex-direction:column;font-family:'Be Vietnam Pro',system-ui,sans-serif;color:#fff4c7;background:#1b1442}
 .hide{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/*NGHE*/
+.nghe-vung{position:absolute;z-index:9;border:0;padding:0;background:transparent;border-radius:14px;cursor:pointer;transition:box-shadow .2s,background .2s}
+.nghe-vung:hover,.nghe-vung:focus-visible{box-shadow:0 0 0 3px rgba(91,59,166,.55);background:rgba(91,59,166,.06);outline:none}
+.nghe-vung.dang{box-shadow:0 0 0 3px rgba(91,59,166,.75)}
+.nghe-nut{position:absolute;z-index:9;display:inline-flex;align-items:center;gap:.45em;transform:translateY(-12%);height:auto;padding:.38em .8em .38em .45em;border:2px solid #fff;border-radius:999px;background:#5b3ba6;color:#fff;font:600 clamp(9px,1.25vw,13px)/1 'Be Vietnam Pro',system-ui,sans-serif;white-space:nowrap;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.22)}
+.nghe-nut:hover{background:#4a2e8e}.nghe-nut:focus-visible{outline:3px solid #ffe98a;outline-offset:2px}
+.nghe-nut .ic{display:grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;background:rgba(255,255,255,.2)}
+.nghe-nut .ic svg{width:.8em;height:.8em;margin-left:.1em}
+.nghe-nut .song{display:none;align-items:flex-end;gap:2px;height:.9em}
+.nghe-nut .song i{display:block;width:3px;height:40%;border-radius:2px;background:#ffe98a;animation:ngheSong .9s ease-in-out infinite}
+.nghe-nut .song i:nth-child(2){animation-delay:.15s}.nghe-nut .song i:nth-child(3){animation-delay:.3s}
+.nghe-nut.dang .ic svg{display:none}.nghe-nut.dang .song{display:flex}
+@keyframes ngheSong{0%,100%{height:30%}50%{height:100%}}
+@media (prefers-reduced-motion: reduce){.nghe-nut .song i{animation:none;height:70%}}
+/*HET-NGHE*/
 </style>
 </head>
 <body>
@@ -327,9 +342,27 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const MS=reduced?0:850;
 let st={s:0,p:0,single:innerWidth<720,busy:false};
 const book=$('book'),hl=$('hl'),hr=$('hr'),leaf=$('leaf');
+/*NGHE*/const NGHE={"102": {"f": "am-thanh/tr-100.m4a", "ten": "Con ơi, mẹ dặn câu này", "v": [17.07, 42.76, 69.34, 18.68], "n": [27.85, 17.94]}, "104": {"f": "am-thanh/tr-102.m4a", "ten": "Ai về nhắn với nậu nguồn", "v": [16.14, 45.7, 64.04, 12.64], "n": [27.85, 18.47]}, "108": {"f": "am-thanh/tr-106.m4a", "ten": "Gió đưa cây cải về trời", "v": [20.19, 46.0, 55.95, 12.64], "n": [27.85, 18.47]}, "110": {"f": "am-thanh/tr-108.m4a", "ten": "Má ơi đừng gả con xa", "v": [16.86, 45.58, 64.77, 12.64], "n": [27.85, 17.94]}, "112": {"f": "am-thanh/tr-110.m4a", "ten": "Ví dầu cá lóc nấu canh", "v": [16.73, 45.42, 63.99, 12.64], "n": [27.85, 17.51]}, "114": {"f": "am-thanh/tr-112.m4a", "ten": "Ví dầu cá bóng xích đu", "v": [17.1, 45.47, 62.59, 12.64], "n": [27.85, 17.94]}, "116": {"f": "am-thanh/tr-114.m4a", "ten": "Gió đưa bụi chuối sau hè", "v": [20.92, 45.46, 54.32, 12.64], "n": [27.85, 17.66]}, "80": {"f": "am-thanh/tr-078.m4a", "ten": "Con cò mà đi ăn đêm", "v": [16.49, 40.0, 65.78, 34.29], "n": [61.93, 23.61]}, "82": {"f": "am-thanh/tr-080.m4a", "ten": "Cái ngủ mày ngủ cho lâu", "v": [13.11, 37.99, 72.45, 24.72], "n": [27.85, 18.48]}, "84": {"f": "am-thanh/tr-082.m4a", "ten": "Gió mùa thu mẹ ru con ngủ", "v": [18.49, 41.47, 61.69, 12.64], "n": [27.85, 18.48]}, "86": {"f": "am-thanh/tr-084.m4a", "ten": "Cái bống là cái bống bang", "v": [15.87, 36.74, 66.94, 18.68], "n": [27.85, 18.48]}, "88": {"f": "am-thanh/tr-086.m4a", "ten": "Ru con con ngủ cho lành", "v": [15.17, 41.21, 68.34, 18.68], "n": [27.89, 16.42]}, "92": {"f": "am-thanh/tr-090.m4a", "ten": "Bồng bồng con nín con ơi", "v": [13.53, 32.3, 75.85, 54.93], "n": [27.85, 18.47]}, "94": {"f": "am-thanh/tr-092.m4a", "ten": "Ru em, em théc cho muồi", "v": [15.81, 38.49, 67.99, 24.72], "n": [27.85, 17.94]}, "96": {"f": "am-thanh/tr-094.m4a", "ten": "Bồng em mà bỏ vô nôi", "v": [17.29, 41.79, 61.2, 18.68], "n": [27.85, 18.47]}, "98": {"f": "am-thanh/tr-096.m4a", "ten": "Trông ra ngoài biển lu bù", "v": [15.9, 48.26, 64.63, 12.64], "n": [27.85, 17.51]}, "100": {"f": "am-thanh/tr-098.m4a", "ten": "Con ơi con ngủ cho lành", "v": [18.48, 47.26, 61.71, 12.64], "n": [27.85, 16.42]}};
+const am=new Audio();am.preload='none';let dangPhat=0;
+function danhDau(){document.querySelectorAll('.nghe-nut,.nghe-vung').forEach(e=>{const on=+e.dataset.k===dangPhat;e.classList.toggle('dang',on);if(e.classList.contains('nghe-nut')){e.querySelector('.tx').textContent=on?'Đang phát':'Nghe';e.setAttribute('aria-pressed',on?'true':'false');}});}
+function dungNghe(){if(!am.paused)am.pause();dangPhat=0;danhDau();}
+am.addEventListener('ended',()=>{dangPhat=0;danhDau();});
+function phatNghe(k){const x=NGHE[k];if(!x)return;if(am.getAttribute('src')!==x.f)am.src=x.f;try{am.currentTime=0;}catch(e){}dangPhat=k;danhDau();am.play().catch(()=>{dangPhat=0;danhDau();});}
+function ganNghe(half,k){const x=NGHE[k];if(!x)return;
+  const v=document.createElement('button');v.type='button';v.className='nghe-vung';v.dataset.k=k;Object.assign(v.style,{left:x.v[0]+'%',top:x.v[1]+'%',width:x.v[2]+'%',height:x.v[3]+'%'});
+  v.setAttribute('aria-label','Nghe bài “'+x.ten+'” từ đầu');
+  const n=document.createElement('button');n.type='button';n.className='nghe-nut';n.dataset.k=k;Object.assign(n.style,{left:x.n[0]+'%',top:x.n[1]+'%'});
+  n.innerHTML='<span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg><span class="song" aria-hidden="true"><i></i><i></i><i></i></span></span><span class="tx">Nghe</span>';
+  n.setAttribute('aria-label','Nghe bài “'+x.ten+'” (bấm lại để nghe từ đầu)');
+  [v,n].forEach(b=>{b.addEventListener('click',e=>{e.stopPropagation();phatNghe(k);});['mousedown','touchstart','touchend'].forEach(t=>b.addEventListener(t,e=>e.stopPropagation(),{passive:true}));half.appendChild(b);});}
+function nghe(){const thay=st.single?[st.p+1]:[leftOf(st.s)+1,rightOf(st.s)+1];
+  if(dangPhat&&!thay.includes(dangPhat))dungNghe();
+  if(st.single)ganNghe(hl,st.p+1);else{if(leftOf(st.s)>=0)ganNghe(hl,leftOf(st.s)+1);if(rightOf(st.s)>=0)ganNghe(hr,rightOf(st.s)+1);}
+  danhDau();}
+/*HET-NGHE*/
 function setImg(half,i){const im=half.querySelector('img');if(i<0){half.classList.add('empty');im.style.visibility='hidden';im.removeAttribute('src');im.alt='';}else{half.classList.remove('empty');im.style.visibility='';im.src=BOOK.img[i];im.alt=BOOK.alt[i];}}
 const cache={};function preload(i){if(i>=0&&i<N&&!cache[i]){const im=new Image();im.src=BOOK.img[i];cache[i]=im;}}
-function clearFx(){document.querySelectorAll('.fxlayer,.live').forEach(e=>e.remove());}
+function clearFx(){document.querySelectorAll('.fxlayer,.live,.nghe-vung,.nghe-nut').forEach(e=>e.remove());}
 function renderLive(half,k){const x=LIVE[k];if(!x)return;const d=document.createElement('div');d.className='live';d.setAttribute('aria-hidden','true');
   const b=document.createElement('span');b.className='lvb '+x.c;b.style.backgroundSize=x.bs;b.style.backgroundPosition=x.bp;d.appendChild(b);
   x.layers.forEach(y=>{const e=document.createElement('span');e.className='lvl '+x.c+' '+y.cls;Object.assign(e.style,{left:y.l+'%',top:y.t+'%',width:y.w+'%',height:y.h+'%',backgroundSize:y.bs,backgroundPosition:y.bp,animationDelay:y.d});d.appendChild(e);});
@@ -363,12 +396,13 @@ function draw(){
   $('plabel').textContent=lab;const r=$('range');r.value=first+1;r.style.setProperty('--pct',Math.round(first/(N-1)*100)+'%');
   $('modeTxt').textContent=st.single?'Xem trang đôi':'Xem từng trang';
   history.replaceState(null,'','#trang-'+(first+1));
+  nghe();
 }
 function faces(front,back,paper){const f=leaf.querySelector('.front img'),b=leaf.querySelector('.back img');f.src=BOOK.img[front];
   if(back>=0){b.style.visibility='';b.src=BOOK.img[back];}else{b.style.visibility='hidden';}
   leaf.querySelector('.back').classList.toggle('paper',!!paper);}
 function go(dir){
-  if(st.busy)return;
+  if(st.busy)return;dungNghe();
   const cur=st.single?st.p:st.s,max=st.single?N-1:LAST,to=cur+dir;if(to<0||to>max)return;
   const commit=()=>{if(st.single){st.p=to;st.s=spreadOf(to);}else{st.s=to;st.p=Math.max(0,leftOf(to));}leaf.className='leaf hide';$('corner').style.opacity='';st.busy=false;draw();};
   if(!MS){commit();return;}
@@ -385,7 +419,7 @@ function go(dir){
   leaf.className='leaf '+cls;void leaf.offsetWidth;
   setTimeout(commit,MS);
 }
-function jump(i){i=Math.max(0,Math.min(N-1,i));st.p=i;st.s=spreadOf(i);draw();}
+function jump(i){dungNghe();i=Math.max(0,Math.min(N-1,i));st.p=i;st.s=spreadOf(i);draw();}
 $('next').onclick=$('hitR').onclick=()=>go(1);$('prev').onclick=$('hitL').onclick=()=>go(-1);
 $('range').oninput=e=>{const r=e.target;r.style.setProperty('--pct',Math.round((r.value-1)/(N-1)*100)+'%');};
 $('range').onchange=e=>jump(+e.target.value-1);
